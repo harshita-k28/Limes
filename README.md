@@ -189,11 +189,3 @@ Or with Docker: `docker compose up --build`.
 - **A "sanitize" mode** could clean suspicious text instead of only blocking it.
 - **Multilingual attacks** are not covered by the ingress patterns.
 
----
-
-## Credits
-
-Project idea and learning material from the *prompt-injection-firewall*
-module of [CarterPerez-dev/Cybersecurity-Projects](https://github.com/CarterPerez-dev/Cybersecurity-Projects).
-This implementation was written from scratch. UI animations use components
-from [React Bits](https://reactbits.dev).
