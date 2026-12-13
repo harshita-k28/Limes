@@ -1,0 +1,25 @@
+# Hardened arena deployment. Published on loopback only; put a reverse
+# proxy or tunnel in front of it to expose it.
+services:
+  arena:
+    build: .
+    image: limes-arena:0.1.0
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    ports:
+      - "127.0.0.1:${LIMES_UI_PORT:-33572}:33572"
+    volumes:
+      - arena-data:/var/lib/limes
+    environment:
+      LIMES_BYPASS_PATH: /var/lib/limes/bypass.jsonl
+    restart: unless-stopped
+
+volumes:
+  arena-data:
